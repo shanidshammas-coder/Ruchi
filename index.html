@@ -610,4 +610,168 @@
             try {
                 return JSON.parse(localStorage.getItem("ruchi_orders") || "[]");
             } catch (e) {
-  
+                return [];
+            }
+        }
+
+        function updateOrdersBadge() {
+            const orders = getSavedOrders();
+            const btn = document.getElementById("ordersBtn");
+            btn.innerText = orders.length > 0 ? `📋 Orders (${orders.length})` : "📋 Orders";
+        }
+
+        function openCheckoutModal() {
+            document.getElementById("custName").value = localStorage.getItem("ruchi_name") || "";
+            document.getElementById("custPhone").value = localStorage.getItem("ruchi_phone") || "";
+            document.getElementById("custAddress").value = localStorage.getItem("ruchi_address") || "";
+            document.getElementById("checkoutModal").style.display = "flex";
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById("checkoutModal").style.display = "none";
+        }
+
+        function openOrdersModal() {
+            const container = document.getElementById("ordersListContainer");
+            const orders = getSavedOrders();
+
+            if (orders.length === 0) {
+                container.innerHTML = `<div class="empty-orders">ഇതുവരെ ഓർഡറുകൾ ഒന്നും ചെയ്തിട്ടില്ല.</div>`;
+            } else {
+                let html = "";
+                orders.forEach((ord, index) => {
+                    const itemsText = ord.items.map(i => `${i.name} × ${i.qty}`).join("<br>");
+                    const addrPart = ord.address ? `📍 ${ord.address} (${ord.phone})` : `📞 ഫോൺ കോൾ ഓർഡർ`;
+                    html += `
+                        <div class="order-history-card">
+                            <div class="order-top">
+                                <span>#${orders.length - index}</span>
+                                <span>${ord.date}</span>
+                            </div>
+                            <div class="order-items-list">${itemsText}</div>
+                            <div class="order-address-text">${addrPart}</div>
+                            <div class="order-bottom">
+                                <span class="order-total-amt">ആകെ: ₹${ord.total}</span>
+                                <button class="reorder-btn" onclick="reorderItems(${index})">↻ Reorder</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `<button class="clear-history-btn" onclick="clearOrderHistory()">ഓർഡർ ഹിസ്റ്ററി മായ്ക്കുക (Clear History)</button>`;
+                container.innerHTML = html;
+            }
+
+            document.getElementById("ordersModal").style.display = "flex";
+        }
+
+        function closeOrdersModal() {
+            document.getElementById("ordersModal").style.display = "none";
+        }
+
+        function reorderItems(orderIndex) {
+            const orders = getSavedOrders();
+            const selectedOrder = orders[orderIndex];
+            if (!selectedOrder) return;
+
+            menuItems.forEach(item => item.qty = 0);
+            selectedOrder.items.forEach(savedItem => {
+                const menuMatch = menuItems.find(m => m.id === savedItem.id);
+                if (menuMatch) {
+                    menuMatch.qty = savedItem.qty;
+                }
+            });
+
+            closeOrdersModal();
+            renderMenu();
+        }
+
+        function clearOrderHistory() {
+            localStorage.removeItem("ruchi_orders");
+            updateOrdersBadge();
+            openOrdersModal();
+        }
+
+        function saveOrderRecord(name, phone, address) {
+            let total = 0;
+            let orderedItems = [];
+            menuItems.forEach(item => {
+                if (item.qty > 0) {
+                    total += item.price * item.qty;
+                    orderedItems.push({ id: item.id, name: item.name, qty: item.qty, price: item.price });
+                }
+            });
+
+            if (orderedItems.length === 0) return;
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) +
+                            ", " + now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+
+            const existingOrders = getSavedOrders();
+            existingOrders.unshift({
+                date: dateStr,
+                items: orderedItems,
+                total: total,
+                name: name,
+                phone: phone,
+                address: address
+            });
+            localStorage.setItem("ruchi_orders", JSON.stringify(existingOrders));
+            updateOrdersBadge();
+        }
+
+        function saveCurrentOrderOnCall() {
+            const name = document.getElementById("custName").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const address = document.getElementById("custAddress").value.trim();
+            saveOrderRecord(name, phone, address);
+            closeCheckoutModal();
+        }
+
+        function orderWhatsApp() {
+            const name = document.getElementById("custName").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const address = document.getElementById("custAddress").value.trim();
+
+            if (!phone) {
+                alert("ദയവായി നിങ്ങളുടെ ഫോൺ നമ്പർ നൽകുക.");
+                document.getElementById("custPhone").focus();
+                return;
+            }
+            if (!address) {
+                alert("ദയവായി ഡെലിവറി അഡ്രസ്സ് / സ്ഥലം നൽകുക.");
+                document.getElementById("custAddress").focus();
+                return;
+            }
+
+            localStorage.setItem("ruchi_name", name);
+            localStorage.setItem("ruchi_phone", phone);
+            localStorage.setItem("ruchi_address", address);
+
+            let message = "*HOTEL RUCHI - പുതിയ ഓർഡർ*\n------------------------\n";
+            let total = 0;
+
+            menuItems.forEach(item => {
+                if (item.qty > 0) {
+                    let sub = item.price * item.qty;
+                    total += sub;
+                    message += `• ${item.name} (${item.qty} x ₹${item.price}) = ₹${sub}\n`;
+                }
+            });
+
+            saveOrderRecord(name, phone, address);
+
+            message += `------------------------\n*ആകെ തുക: ₹${total}*\n\n`;
+            message += `*കസ്റ്റമർ വിവരങ്ങൾ:*\n`;
+            if (name) message += `• പേര്: ${name}\n`;
+            message += `• ഫോൺ: ${phone}\n`;
+            message += `• അഡ്രസ്സ്: ${address}`;
+
+            closeCheckoutModal();
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+        }
+
+        renderMenu();
+    </script>
+</body>
+</html>
