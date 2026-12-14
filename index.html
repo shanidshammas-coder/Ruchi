@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ml">
 <head>
@@ -40,6 +39,17 @@
             object-fit: cover;
             display: block;
         }
+        .prep-notice {
+            background: linear-gradient(90deg, #fff8d6 0%, #ffef99 50%, #fff8d6 100%);
+            color: #b71c1c;
+            text-align: center;
+            padding: 10px 14px;
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.4;
+            border-bottom: 2px solid #ffd600;
+            letter-spacing: 0.2px;
+        }
         .search-wrap {
             padding: 10px 16px 8px;
         }
@@ -65,11 +75,12 @@
             padding: 10px 16px;
             overflow-x: auto;
             border-bottom: 1px solid #f0f0f5;
+            align-items: center;
         }
         .filter-pill {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             padding: 6px 12px;
             border: 1px solid #e2e2e7;
             border-radius: 20px;
@@ -79,11 +90,24 @@
             color: #3d4152;
             cursor: pointer;
             white-space: nowrap;
+            text-decoration: none;
         }
         .filter-pill.active {
             border-color: #1ba672;
             background: #eefaf4;
             color: #1ba672;
+        }
+        .call-pill {
+            margin-left: auto;
+            border-color: #0b66c3;
+            background: #eef5fc;
+            color: #0b66c3;
+            font-weight: 700;
+        }
+        .orders-pill {
+            border-color: #ffd500;
+            background: #fffbe6;
+            color: #1c1c1c;
         }
         .dot-veg {
             width: 12px;
@@ -241,6 +265,179 @@
             font-size: 15px;
             font-weight: 800;
         }
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 200;
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 20px 20px 0 0;
+            padding: 20px 18px 24px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+            animation: slideUp 0.25s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0f0f5;
+        }
+        .modal-header h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1c1c1c;
+        }
+        .close-btn {
+            background: #f2f2f6;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: 700;
+            color: #555;
+            cursor: pointer;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #3d4152;
+            margin-bottom: 5px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d4d5d9;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #1c1c1c;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #1ba672;
+        }
+        .send-wa-btn {
+            width: 100%;
+            background: #1ba672;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 13px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 6px;
+            box-shadow: 0 4px 12px rgba(27, 166, 114, 0.3);
+        }
+        .direct-call-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            background: #eef5fc;
+            color: #0b66c3;
+            border: 1.5px solid #0b66c3;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        /* Past Orders List */
+        .order-history-card {
+            border: 1px solid #e8e8ee;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            background: #fafafa;
+        }
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #686b78;
+            margin-bottom: 6px;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed #e2e2e7;
+        }
+        .order-items-list {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1c1c1c;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        .order-address-text {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        .order-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .order-total-amt {
+            font-size: 15px;
+            font-weight: 800;
+            color: #1c1c1c;
+        }
+        .reorder-btn {
+            background: #eefaf4;
+            color: #1ba672;
+            border: 1px solid #1ba672;
+            border-radius: 8px;
+            padding: 5px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .empty-orders {
+            text-align: center;
+            padding: 30px 10px;
+            color: #7e808c;
+            font-size: 14px;
+        }
+        .clear-history-btn {
+            background: transparent;
+            border: none;
+            color: #e43b4f;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
@@ -248,6 +445,9 @@
     <div class="top-header">
         <div class="banner-box">
             <img src="banner.jpg" alt="HOTEL RUCHI Thattummal">
+        </div>
+        <div class="prep-notice">
+            ⏱️ ഭക്ഷണം പാചകം ചെയ്യാൻ ഉള്ള സമയം 15 മിനിറ്റ് കാത്തിരിക്കേണ്ടി വരും
         </div>
         <div class="search-wrap">
             <div class="search-bar">
@@ -258,9 +458,11 @@
     </div>
 
     <div class="filter-row">
-        <button class="filter-pill active" id="filter-all" onclick="setFilter('all')">All Items</button>
+        <button class="filter-pill active" id="filter-all" onclick="setFilter('all')">All</button>
         <button class="filter-pill" id="filter-nonveg" onclick="setFilter('nonveg')"><span class="dot-nonveg"></span> Non-Veg</button>
         <button class="filter-pill" id="filter-veg" onclick="setFilter('veg')"><span class="dot-veg"></span> Veg</button>
+        <a href="tel:+918086628693" class="filter-pill call-pill">📞 Call</a>
+        <button class="filter-pill orders-pill" id="ordersBtn" onclick="openOrdersModal()">📋 Orders</button>
     </div>
 
     <div class="section-header" id="itemCountHeader">Menu Items (6)</div>
@@ -268,12 +470,47 @@
     <div class="menu-grid" id="menuGrid"></div>
 
     <div class="cart-bar-wrap" id="cartBarWrap">
-        <div class="cart-bar" onclick="orderWhatsApp()">
+        <div class="cart-bar" onclick="openCheckoutModal()">
             <div class="cart-info">
                 <strong id="cartSummary">1 Item • ₹90</strong>
-                <span>HOTEL RUCHI • WhatsApp വഴി ഓർഡർ ചെയ്യാം</span>
+                <span>HOTEL RUCHI • തുടരാൻ ഇവിടെ അമർത്തുക</span>
             </div>
             <div class="checkout-text">Checkout &gt;</div>
+        </div>
+    </div>
+
+    <!-- Customer Phone & Address Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>ഡെലിവറി വിവരങ്ങൾ നൽകുക</h3>
+                <button class="close-btn" onclick="closeCheckoutModal()">✕</button>
+            </div>
+            <div class="form-group">
+                <label for="custName">പേര് (Name)</label>
+                <input type="text" id="custName" placeholder="നിങ്ങളുടെ പേര് എഴുതുക">
+            </div>
+            <div class="form-group">
+                <label for="custPhone">ഫോൺ നമ്പർ (Phone Number) *</label>
+                <input type="tel" id="custPhone" placeholder="ഉദാ: 9847000000" required>
+            </div>
+            <div class="form-group">
+                <label for="custAddress">അഡ്രസ്സ് / സ്ഥലം (Delivery Address) *</label>
+                <textarea id="custAddress" rows="2" placeholder="വീട്ടുപേര്, സ്ഥലം, ലാൻഡ്‌മാർക്ക് എന്നിവ നൽകുക" required></textarea>
+            </div>
+            <button class="send-wa-btn" onclick="orderWhatsApp()">WhatsApp വഴി ഓർഡർ അയക്കുക</button>
+            <a href="tel:+918086628693" class="direct-call-btn" onclick="saveCurrentOrderOnCall()">📞 നേരിട്ട് വിളിച്ചു ഓർഡർ ചെയ്യാം (8086628693)</a>
+        </div>
+    </div>
+
+    <!-- Past Orders History Modal -->
+    <div class="modal-overlay" id="ordersModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>മുൻപ് ഓർഡർ ചെയ്തവ (My Orders)</h3>
+                <button class="close-btn" onclick="closeOrdersModal()">✕</button>
+            </div>
+            <div id="ordersListContainer"></div>
         </div>
     </div>
 
@@ -340,6 +577,7 @@
             });
 
             updateCartBar();
+            updateOrdersBadge();
         }
 
         function updateQty(id, change) {
@@ -368,21 +606,8 @@
             }
         }
 
-        function orderWhatsApp() {
-            let message = "*HOTEL RUCHI - പുതിയ ഓർഡർ*%0A------------------------%0A";
-            let total = 0;
-            menuItems.forEach(item => {
-                if (item.qty > 0) {
-                    let sub = item.price * item.qty;
-                    total += sub;
-                    message += `• ${item.name} (${item.qty} x ₹${item.price}) = ₹${sub}%0A`;
-                }
-            });
-            message += `------------------------%0A*ആകെ തുക: ₹${total}*`;
-            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
-        }
-
-        renderMenu();
-    </script>
-</body>
-</html>
+        function getSavedOrders() {
+            try {
+                return JSON.parse(localStorage.getItem("ruchi_orders") || "[]");
+            } catch (e) {
+  
