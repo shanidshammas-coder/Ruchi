@@ -66,9 +66,12 @@
             <p class="text-[11px] font-bold text-black/80 mt-1">
               നാടൻ രുചികളുടെ കലവറ • Taste of Tradition
             </p>
+            <div class="mt-1.5 inline-flex items-center gap-1.5 bg-black text-yellow-400 px-2.5 py-0.5 rounded-lg text-xs font-black tracking-wide shadow-sm">
+              <span>MOB: 9847564267</span>
+            </div>
           </div>
 
-          <button onclick="openOrdersModal()" class="bg-black text-white px-3.5 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-md active:scale-95 transition border border-white/10">
+          <button onclick="openOrdersModal()" class="bg-black text-white px-3.5 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-md active:scale-95 transition border border-white/10 self-start">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
               <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
               <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" />
@@ -83,8 +86,8 @@
           <span class="flex items-center gap-1">
             <span class="w-2 h-2 rounded-full bg-green-700 animate-pulse"></span> Open Now (7 AM - 10 PM)
           </span>
-          <a href="tel:+919847000000" class="bg-black/10 hover:bg-black/20 px-2.5 py-1 rounded-full font-extrabold">
-            📞 Call Hotel
+          <a href="tel:+919847564267" class="bg-black text-yellow-400 hover:bg-neutral-900 px-3 py-1 rounded-full font-extrabold shadow-sm">
+            📞 9847564267
           </a>
         </div>
       </header>
@@ -95,9 +98,14 @@
           <div class="flex items-center gap-3">
             <img src="party_order.png" onerror="this.src='https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=300&q=80'" alt="Party Orders" class="w-16 h-16 rounded-2xl object-cover border border-yellow-400/40 shrink-0" />
             <div class="flex-1 min-w-0">
-              <span class="inline-block bg-yellow-400/20 text-yellow-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full mb-1">
-                CATERING & EVENTS
-              </span>
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="inline-block bg-yellow-400/20 text-yellow-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                  CATERING & EVENTS
+                </span>
+                <a href="tel:+919847564267" class="text-[11px] font-black text-yellow-400">
+                  MOB: 9847564267
+                </a>
+              </div>
               <h2 class="text-sm font-black text-amber-300 leading-snug">
                 എല്ലാവിധ പാർട്ടി ഓർഡറുകളും സ്വീകരിക്കുന്നതാണ്.
               </h2>
@@ -163,7 +171,7 @@
       <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
         <div>
           <h3 class="text-lg font-black text-white">Order Summary</h3>
-          <p class="text-xs text-neutral-400">HOTEL RUCHI - Thattummal</p>
+          <p class="text-xs text-neutral-400">HOTEL RUCHI - Thattummal • MOB: 9847564267</p>
         </div>
         <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 flex items-center justify-center font-bold">✕</button>
       </div>
@@ -201,7 +209,7 @@
           <span>WhatsApp വഴി ഓർഡർ അയക്കുക</span>
         </button>
         <button onclick="placeOrder('call')" class="w-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 active:scale-[0.99] text-yellow-400 font-extrabold text-xs py-3 rounded-2xl flex items-center justify-center gap-2 transition">
-          <span>📞 നേരിട്ട് വിളിച്ചു ഓർഡർ ചെയ്യാം</span>
+          <span>📞 നേരിട്ട് വിളിച്ചു ഓർഡർ ചെയ്യാം (9847564267)</span>
         </button>
       </div>
     </div>
@@ -246,8 +254,8 @@
   </div>
 
   <script>
-    // Hotel WhatsApp & Phone Number (Change to your actual number)
-    const HOTEL_PHONE = "919847000000";
+    // Hotel WhatsApp & Phone Number
+    const HOTEL_PHONE = "919847564267";
 
     // 16 Menu Items
     const menuItems = [
