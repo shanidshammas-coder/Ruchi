@@ -7,11 +7,13 @@
   <title>HOTEL RUCHI - Thattummal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
   <style>
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
     }
+
     html, body {
       background-color: #000000 !important;
       color: #ffffff;
@@ -20,11 +22,12 @@
       padding: 0;
       overflow-x: hidden;
     }
-    /* Custom scrollbar hidden for sleek app look */
+
     ::-webkit-scrollbar {
-      width: 0px;
+      width: 0;
       background: transparent;
     }
+
     .app-shell {
       background-color: #000000;
       min-height: 100vh;
@@ -33,26 +36,110 @@
       padding-top: 10px;
       padding-bottom: 100px;
     }
+
     .main-container {
       background-color: #000000;
       border-radius: 34px;
       border: 1px solid #1a1a1a;
       overflow: hidden;
     }
+
     @keyframes popIn {
       0% { transform: scale(0.92); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
+
     .animate-pop {
       animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
+    /* Premium 3D menu-card effects */
+    .menu-card-3d {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+      will-change: transform;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .menu-card-3d:hover {
+        transform: perspective(1000px) rotateX(5deg) rotateY(-4deg) translateY(-7px) scale(1.02);
+        box-shadow: 0 15px 30px rgba(255, 193, 7, 0.18);
+        border-color: #facc15;
+      }
+
+      .menu-card-3d:hover .menu-image-3d img {
+        transform: scale(1.13);
+      }
+    }
+
+    .menu-image-3d {
+      overflow: hidden;
+      transform: translateZ(15px);
+    }
+
+    .menu-image-3d img {
+      transition: transform 0.6s ease;
+    }
+
+    /* Moving golden shine across the header */
+    header {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+      animation: goldShine 5s infinite;
+      pointer-events: none;
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes goldShine {
+      0%, 65% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .cat-btn.active {
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.35);
+    }
+
+    button {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.94);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
-<body class="bg-black text-white antialiased selection:bg-yellow-400 selection:text-black">
 
+<body class="bg-black text-white antialiased selection:bg-yellow-400 selection:text-black">
   <div class="app-shell px-2.5 sm:px-4">
     <div class="main-container shadow-2xl">
-      
+
       <!-- Top Header Banner -->
       <header class="bg-gradient-to-br from-yellow-400 via-amber-400 to-yellow-500 text-black px-4 pt-5 pb-4 rounded-b-[30px] shadow-lg relative">
         <div class="flex items-center justify-between gap-2">
@@ -66,13 +153,13 @@
             <p class="text-[11px] font-bold text-black/80 mt-1">
               നാടൻ രുചികളുടെ കലവറ • Taste of Tradition
             </p>
-            <div class="mt-1.5 inline-flex items-center gap-1.5 bg-black text-yellow-400 px-2.5 py-0.5 rounded-lg text-xs font-black tracking-wide shadow-sm">
-              <span>MOB: 9847564267</span>
-            </div>
+            <a href="tel:+919847459021" class="mt-1.5 inline-flex items-center gap-1.5 bg-black text-yellow-400 px-2.5 py-0.5 rounded-lg text-xs font-black tracking-wide shadow-sm">
+              MOB: 9847459021
+            </a>
           </div>
 
           <button onclick="openOrdersModal()" class="bg-black text-white px-3.5 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-md active:scale-95 transition border border-white/10 self-start">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
               <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" />
             </svg>
@@ -81,29 +168,28 @@
           </button>
         </div>
 
-        <!-- Quick Info Bar -->
         <div class="mt-3 pt-2.5 border-t border-black/15 flex items-center justify-between text-[11px] font-bold text-black/90">
           <span class="flex items-center gap-1">
             <span class="w-2 h-2 rounded-full bg-green-700 animate-pulse"></span> Open Now (7 AM - 10 PM)
           </span>
-          <a href="tel:+919847564267" class="bg-black text-yellow-400 hover:bg-neutral-900 px-3 py-1 rounded-full font-extrabold shadow-sm">
-            📞 9847564267
+          <a href="tel:+919847459021" class="bg-black text-yellow-400 hover:bg-neutral-900 px-3 py-1 rounded-full font-extrabold shadow-sm">
+            📞 9847459021
           </a>
         </div>
       </header>
 
-      <!-- Party Order Scrolling Banner -->
+      <!-- Party Order Banner -->
       <div class="px-3 pt-3">
         <div class="relative rounded-3xl overflow-hidden border border-amber-500/30 bg-gradient-to-r from-[#1c1208] via-[#2a170a] to-[#1c1208] p-3.5 shadow-lg">
           <div class="flex items-center gap-3">
-            <img src="party_order.png" onerror="this.src='https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=300&q=80'" alt="Party Orders" class="w-16 h-16 rounded-2xl object-cover border border-yellow-400/40 shrink-0" />
+            <img src="party_order.png" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=300&q=80'" alt="Party Orders" class="w-16 h-16 rounded-2xl object-cover border border-yellow-400/40 shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-1 mb-1">
                 <span class="inline-block bg-yellow-400/20 text-yellow-300 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
                   CATERING & EVENTS
                 </span>
-                <a href="tel:+919847564267" class="text-[11px] font-black text-yellow-400">
-                  MOB: 9847564267
+                <a href="tel:+919847459021" class="text-[11px] font-black text-yellow-400">
+                  MOB: 9847459021
                 </a>
               </div>
               <h2 class="text-sm font-black text-amber-300 leading-snug">
@@ -117,25 +203,16 @@
         </div>
       </div>
 
-      <!-- Category Filter Pills -->
+      <!-- Category Filters -->
       <div class="px-3 pt-3 pb-1">
         <div class="flex gap-2 overflow-x-auto pb-1" id="categoryTabs">
-          <button onclick="filterCategory('All')" class="cat-btn active bg-yellow-400 text-black px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition">
-            All (16)
-          </button>
-          <button onclick="filterCategory('Specials')" class="cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">
-            Specials
-          </button>
-          <button onclick="filterCategory('Breads & Curries')" class="cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">
-            Breads & Curries
-          </button>
-          <button onclick="filterCategory('Breakfast & Drinks')" class="cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">
-            Breakfast & Drinks
-          </button>
+          <button onclick="filterCategory('All')" class="cat-btn active bg-yellow-400 text-black px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition">All (16)</button>
+          <button onclick="filterCategory('Specials')" class="cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">Specials</button>
+          <button onclick="filterCategory('Breads & Curries')" class="cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">Breads & Curries</button>
+          <button onclick="filterCategory('Breakfast & Drinks')" class="cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">Breakfast & Drinks</button>
         </div>
       </div>
 
-      <!-- Menu Section Header -->
       <div class="px-3.5 pt-2 pb-2 flex items-center justify-between">
         <h3 class="text-sm font-extrabold text-neutral-200 tracking-wide">
           Today's Menu <span class="text-xs font-normal text-neutral-500">(Select Items)</span>
@@ -143,15 +220,13 @@
         <span class="text-[11px] text-yellow-400 font-bold">2-Column Wide View</span>
       </div>
 
-      <!-- Compact 2-Column Wide Menu Grid -->
       <main id="menuGrid" class="px-3 pb-6 grid grid-cols-2 gap-2.5">
-        <!-- Menu items will be injected here via JS -->
+        <!-- Menu items rendered by JavaScript -->
       </main>
-
     </div>
   </div>
 
-  <!-- Floating Bottom Cart Bar -->
+  <!-- Floating Cart Bar -->
   <div id="bottomCartBar" class="hidden fixed bottom-3 left-0 right-0 z-40 px-3 max-w-[540px] mx-auto animate-pop">
     <div class="bg-neutral-950/95 backdrop-blur-md border border-yellow-400/50 rounded-3xl p-3 shadow-[0_10px_35px_rgba(0,0,0,0.95)] flex items-center justify-between gap-3">
       <div class="pl-2">
@@ -159,8 +234,7 @@
         <p id="cartTotalText" class="text-lg font-black text-white leading-tight">₹0</p>
       </div>
       <button onclick="openCheckoutModal()" class="bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-black font-black text-sm px-6 py-3 rounded-2xl flex items-center gap-1.5 shadow-lg transition">
-        <span>Next</span>
-        <span class="text-base leading-none">&gt;</span>
+        <span>Next</span><span class="text-base leading-none">&gt;</span>
       </button>
     </div>
   </div>
@@ -171,72 +245,58 @@
       <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
         <div>
           <h3 class="text-lg font-black text-white">Order Summary</h3>
-          <p class="text-xs text-neutral-400">HOTEL RUCHI - Thattummal • MOB: 9847564267</p>
+          <p class="text-xs text-neutral-400">HOTEL RUCHI - Thattummal • MOB: 9847459021</p>
         </div>
-        <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 flex items-center justify-center font-bold">✕</button>
+        <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 flex items-center justify-center font-bold" aria-label="Close">✕</button>
       </div>
 
-      <!-- Selected Items List -->
-      <div id="checkoutItemsList" class="my-3 space-y-2 max-h-48 overflow-y-auto pr-1">
-        <!-- Items injected here -->
-      </div>
+      <div id="checkoutItemsList" class="my-3 space-y-2 max-h-48 overflow-y-auto pr-1"></div>
 
-      <!-- Total Box -->
       <div class="bg-black border border-neutral-800 rounded-2xl p-3.5 flex items-center justify-between mb-4">
         <span class="text-xs font-bold text-neutral-400">Grand Total</span>
         <span id="checkoutGrandTotal" class="text-xl font-black text-white">₹0</span>
       </div>
 
-      <!-- Customer Details Form -->
       <div class="space-y-3">
         <div>
-          <label class="block text-[11px] font-bold text-neutral-400 mb-1">നിങ്ങളുടെ പേര് (Your Name) *</label>
-          <input type="text" id="custName" placeholder="ഉദാ: റമീസ്" class="w-full bg-black border border-neutral-800 focus:border-yellow-400 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          <label class="block text-[11px] font-bold text-neutral-400 mb-1" for="custName">നിങ്ങളുടെ പേര് (Your Name) *</label>
+          <input type="text" id="custName" autocomplete="name" placeholder="ഉദാ: റമീസ്" class="w-full bg-black border border-neutral-800 focus:border-yellow-400 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-neutral-400 mb-1">മൊബൈൽ നമ്പർ (Mobile Number) *</label>
-          <input type="tel" id="custPhone" placeholder="10 അക്ക നമ്പർ നൽകുക" class="w-full bg-black border border-neutral-800 focus:border-yellow-400 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          <label class="block text-[11px] font-bold text-neutral-400 mb-1" for="custPhone">മൊബൈൽ നമ്പർ (Mobile Number) *</label>
+          <input type="tel" id="custPhone" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10 അക്ക നമ്പർ നൽകുക" class="w-full bg-black border border-neutral-800 focus:border-yellow-400 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-neutral-400 mb-1">സ്ഥലം / കുറിപ്പ് (Location / Note)</label>
+          <label class="block text-[11px] font-bold text-neutral-400 mb-1" for="custNote">സ്ഥലം / കുറിപ്പ് (Location / Note)</label>
           <input type="text" id="custNote" placeholder="ഉദാ: തട്ടുമ്മൽ, പാഴ്സൽ വേണം" class="w-full bg-black border border-neutral-800 focus:border-yellow-400 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none" />
         </div>
       </div>
 
-      <!-- Action Buttons -->
       <div class="mt-5 space-y-2.5">
         <button onclick="placeOrder('whatsapp')" class="w-full bg-green-600 hover:bg-green-500 active:scale-[0.99] text-white font-black text-sm py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-lg transition">
           <span>WhatsApp വഴി ഓർഡർ അയക്കുക</span>
         </button>
         <button onclick="placeOrder('call')" class="w-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 active:scale-[0.99] text-yellow-400 font-extrabold text-xs py-3 rounded-2xl flex items-center justify-center gap-2 transition">
-          <span>📞 നേരിട്ട് വിളിച്ചു ഓർഡർ ചെയ്യാം (9847564267)</span>
+          <span>📞 നേരിട്ട് വിളിച്ചു ഓർഡർ ചെയ്യാം (9847459021)</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- In-App Order Successful Confirmation Modal -->
+  <!-- Order Confirmation Modal -->
   <div id="successModal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-neutral-950 border border-green-500/40 w-full max-w-[440px] rounded-[34px] p-6 text-center animate-pop shadow-2xl">
-      <div class="w-16 h-16 rounded-full bg-green-500/20 border-2 border-green-500 text-green-400 flex items-center justify-center mx-auto mb-3 text-3xl font-black">
-        ✓
-      </div>
+      <div class="w-16 h-16 rounded-full bg-green-500/20 border-2 border-green-500 text-green-400 flex items-center justify-center mx-auto mb-3 text-3xl font-black">✓</div>
       <h3 class="text-xl font-black text-white">Order Successful!</h3>
-      <p class="text-xs text-green-400 font-bold mt-1">
-        നിങ്ങളുടെ ഓർഡർ വിജയകരമായി രേഖപ്പെടുത്തിയിരിക്കുന്നു
-      </p>
-
-      <div id="successReceiptBox" class="mt-4 bg-black border border-neutral-800 rounded-2xl p-4 text-left text-xs space-y-1.5">
-        <!-- Receipt details injected here -->
-      </div>
-
+      <p class="text-xs text-green-400 font-bold mt-1">നിങ്ങളുടെ ഓർഡർ വിജയകരമായി രേഖപ്പെടുത്തിയിരിക്കുന്നു</p>
+      <div id="successReceiptBox" class="mt-4 bg-black border border-neutral-800 rounded-2xl p-4 text-left text-xs space-y-1.5"></div>
       <button onclick="closeSuccessModal()" class="mt-5 w-full bg-yellow-400 text-black font-black text-sm py-3 rounded-2xl active:scale-95 transition">
         Done (മെനുവിലേക്ക് മടങ്ങുക)
       </button>
     </div>
   </div>
 
-  <!-- Order History & Rating Modal -->
+  <!-- Order History & Ratings Modal -->
   <div id="ordersModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5">
     <div class="bg-neutral-950 border border-neutral-800 w-full max-w-[500px] rounded-[32px] p-5 max-h-[88vh] overflow-y-auto animate-pop shadow-2xl">
       <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
@@ -244,20 +304,17 @@
           <h3 class="text-lg font-black text-white">Your Orders & Ratings</h3>
           <p class="text-xs text-neutral-400">നൽകുന്ന റേറ്റിംഗ് മെനുവിലും കാണാം</p>
         </div>
-        <button onclick="closeOrdersModal()" class="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 flex items-center justify-center font-bold">✕</button>
+        <button onclick="closeOrdersModal()" class="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 flex items-center justify-center font-bold" aria-label="Close">✕</button>
       </div>
-
-      <div id="ordersHistoryList" class="mt-4 space-y-3">
-        <!-- Past orders injected here -->
-      </div>
+      <div id="ordersHistoryList" class="mt-4 space-y-3"></div>
     </div>
   </div>
 
   <script>
-    // Hotel WhatsApp & Phone Number
-    const HOTEL_PHONE = "919847564267";
+    // HOTEL RUCHI contact number (country code +91 included for WhatsApp)
+    const HOTEL_PHONE = "919847459021";
+    const HOTEL_DISPLAY_PHONE = "9847459021";
 
-    // 16 Menu Items
     const menuItems = [
       { id: 1, name: "ചിക്കൻ ബിരിയാണി", en: "Chicken Biriyani", price: 140, category: "Specials", img: "biriyani.jpg", fallback: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" },
       { id: 2, name: "ഷവർമ പ്ലേറ്റ്", en: "Shawarma Plate", price: 130, category: "Specials", img: "shawarma_plate.jpg", fallback: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=80" },
@@ -278,13 +335,32 @@
     ];
 
     let cart = {};
-    let currentCategory = 'All';
-    let orderHistory = JSON.parse(localStorage.getItem('ruchi_orders') || '[]');
-    let itemRatings = JSON.parse(localStorage.getItem('ruchi_ratings') || '{}');
+    let currentCategory = "All";
+
+    function readStorage(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+      } catch (error) {
+        console.warn("Could not read saved data:", error);
+        return fallback;
+      }
+    }
+
+    let orderHistory = readStorage("ruchi_orders", []);
+    let itemRatings = readStorage("ruchi_ratings", {});
+
+    function saveStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (error) {
+        console.warn("Could not save data:", error);
+      }
+    }
 
     function renderMenu() {
-      const grid = document.getElementById('menuGrid');
-      const filtered = currentCategory === 'All'
+      const grid = document.getElementById("menuGrid");
+      const filtered = currentCategory === "All"
         ? menuItems
         : menuItems.filter(item => item.category === currentCategory);
 
@@ -293,147 +369,154 @@
         const rating = itemRatings[item.id];
 
         return `
-          <div class="bg-[#0d0d0d] border border-neutral-800/90 rounded-[24px] p-2.5 flex flex-col justify-between shadow-md hover:border-neutral-700 transition">
+          <div class="menu-card-3d bg-[#0d0d0d] border border-neutral-800/90 rounded-[24px] p-2.5 flex flex-col justify-between shadow-md">
             <div>
-              <!-- Compact Wide Image -->
-              <div class="relative h-24 w-full rounded-[18px] overflow-hidden bg-neutral-900 mb-2">
-                <img src="${item.img}" onerror="this.src='${item.fallback}'" alt="${item.name}" class="w-full h-full object-cover" />
+              <div class="menu-image-3d relative h-24 w-full rounded-[18px] bg-neutral-900 mb-2">
+                <img src="${item.img}" onerror="this.onerror=null;this.src='${item.fallback}'" alt="${item.name}" loading="lazy" class="w-full h-full object-cover" />
                 ${rating ? `
                   <span class="absolute top-1.5 right-1.5 bg-black/85 backdrop-blur-sm text-yellow-400 text-[10px] font-black px-2 py-0.5 rounded-full border border-yellow-400/30">
                     ★ ${rating}.0
                   </span>
-                ` : ''}
+                ` : ""}
               </div>
-
-              <!-- Title -->
               <h4 class="text-[13px] font-extrabold text-white leading-tight line-clamp-1">${item.name}</h4>
               <p class="text-[10px] text-neutral-400 truncate mt-0.5">${item.en}</p>
             </div>
 
-            <!-- Bold White Price & Compact Add Control -->
             <div class="mt-2.5 pt-2 border-t border-neutral-800/80 flex items-center justify-between gap-1">
               <span class="text-base font-black text-white tracking-tight">₹${item.price}</span>
-
               ${qty === 0 ? `
-                <button onclick="updateQty(${item.id}, 1)" class="bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-black font-black text-[11px] px-3 py-1.5 rounded-xl transition">
-                  ADD +
-                </button>
+                <button onclick="updateQty(${item.id}, 1)" class="bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-black font-black text-[11px] px-3 py-1.5 rounded-xl transition">ADD +</button>
               ` : `
                 <div class="flex items-center bg-neutral-900 border border-yellow-400/60 rounded-xl overflow-hidden">
-                  <button onclick="updateQty(${item.id}, -1)" class="px-2 py-1 text-yellow-400 font-black text-xs active:bg-neutral-800">-</button>
+                  <button onclick="updateQty(${item.id}, -1)" class="px-2 py-1 text-yellow-400 font-black text-xs active:bg-neutral-800" aria-label="Decrease ${item.name}">-</button>
                   <span class="px-1.5 text-xs font-black text-white">${qty}</span>
-                  <button onclick="updateQty(${item.id}, 1)" class="px-2 py-1 text-yellow-400 font-black text-xs active:bg-neutral-800">+</button>
+                  <button onclick="updateQty(${item.id}, 1)" class="px-2 py-1 text-yellow-400 font-black text-xs active:bg-neutral-800" aria-label="Increase ${item.name}">+</button>
                 </div>
               `}
             </div>
           </div>
         `;
-      }).join('');
+      }).join("");
     }
 
     function filterCategory(cat) {
       currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        if (btn.innerText.startsWith(cat)) {
-          btn.className = "cat-btn active bg-yellow-400 text-black px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition";
-        } else {
-          btn.className = "cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition";
-        }
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const active = btn.textContent.trim().startsWith(cat);
+        btn.className = active
+          ? "cat-btn active bg-yellow-400 text-black px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition"
+          : "cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition";
       });
       renderMenu();
     }
 
     function updateQty(id, delta) {
       const next = (cart[id] || 0) + delta;
-      if (next <= 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+
       renderMenu();
       updateBottomBar();
     }
 
-    function updateBottomBar() {
-      const bar = document.getElementById('bottomCartBar');
+    function getCartTotals() {
       let totalItems = 0;
       let totalPrice = 0;
 
       for (const [id, qty] of Object.entries(cart)) {
-        const item = menuItems.find(m => m.id == id);
+        const item = menuItems.find(menuItem => menuItem.id === Number(id));
         if (item) {
           totalItems += qty;
           totalPrice += item.price * qty;
         }
       }
+      return { totalItems, totalPrice };
+    }
+
+    function updateBottomBar() {
+      const bar = document.getElementById("bottomCartBar");
+      const { totalItems, totalPrice } = getCartTotals();
 
       if (totalItems > 0) {
-        bar.classList.remove('hidden');
-        document.getElementById('cartCountText').innerText = `${totalItems} Item${totalItems > 1 ? 's' : ''} Selected`;
-        document.getElementById('cartTotalText').innerText = `₹${totalPrice}`;
+        bar.classList.remove("hidden");
+        document.getElementById("cartCountText").innerText = `${totalItems} Item${totalItems > 1 ? "s" : ""} Selected`;
+        document.getElementById("cartTotalText").innerText = `₹${totalPrice}`;
       } else {
-        bar.classList.add('hidden');
+        bar.classList.add("hidden");
       }
     }
 
     function openCheckoutModal() {
-      const list = document.getElementById('checkoutItemsList');
+      if (Object.keys(cart).length === 0) return;
+
+      const list = document.getElementById("checkoutItemsList");
       let total = 0;
-      let html = '';
+      let html = "";
 
       for (const [id, qty] of Object.entries(cart)) {
-        const item = menuItems.find(m => m.id == id);
+        const item = menuItems.find(menuItem => menuItem.id === Number(id));
         if (item) {
-          const sub = item.price * qty;
-          total += sub;
+          const subtotal = item.price * qty;
+          total += subtotal;
           html += `
             <div class="flex items-center justify-between bg-black border border-neutral-800/80 rounded-2xl px-3 py-2">
               <div>
                 <p class="text-xs font-extrabold text-white">${item.name} <span class="text-yellow-400">x${qty}</span></p>
                 <p class="text-[10px] text-neutral-400">₹${item.price} each</p>
               </div>
-              <span class="text-sm font-black text-white">₹${sub}</span>
+              <span class="text-sm font-black text-white">₹${subtotal}</span>
             </div>
           `;
         }
       }
 
       list.innerHTML = html;
-      document.getElementById('checkoutGrandTotal').innerText = `₹${total}`;
-      document.getElementById('checkoutModal').classList.remove('hidden');
+      document.getElementById("checkoutGrandTotal").innerText = `₹${total}`;
+      document.getElementById("checkoutModal").classList.remove("hidden");
     }
 
     function closeCheckoutModal() {
-      document.getElementById('checkoutModal').classList.add('hidden');
+      document.getElementById("checkoutModal").classList.add("hidden");
     }
 
     function placeOrder(method) {
-      const name = document.getElementById('custName').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const note = document.getElementById('custNote').value.trim();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const note = document.getElementById("custNote").value.trim();
 
       if (!name || !phone) {
         alert("ദയവായി നിങ്ങളുടെ പേരും മൊബൈൽ നമ്പറും നൽകുക!");
         return;
       }
 
-      let itemsArr = [];
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        alert("ദയവായി ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക!");
+        return;
+      }
+
+      if (Object.keys(cart).length === 0) {
+        alert("ദയവായി മെനുവിൽ നിന്ന് ഭക്ഷണസാധനങ്ങൾ തിരഞ്ഞെടുക്കുക!");
+        return;
+      }
+
+      const itemsArr = [];
       let total = 0;
-      let msgLines = [];
+      const msgLines = [];
 
       for (const [id, qty] of Object.entries(cart)) {
-        const item = menuItems.find(m => m.id == id);
+        const item = menuItems.find(menuItem => menuItem.id === Number(id));
         if (item) {
-          const sub = item.price * qty;
-          total += sub;
-          itemsArr.push({ id: item.id, name: item.name, qty, price: item.price, sub });
-          msgLines.push(`• ${item.name} x ${qty} = ₹${sub}`);
+          const subtotal = item.price * qty;
+          total += subtotal;
+          itemsArr.push({ id: item.id, name: item.name, qty, price: item.price, sub: subtotal });
+          msgLines.push(`• ${item.name} x ${qty} = ₹${subtotal}`);
         }
       }
 
       const orderObj = {
         orderId: "HR" + Math.floor(1000 + Math.random() * 9000),
-        date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        date: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
         name,
         phone,
         note,
@@ -441,84 +524,86 @@
         total
       };
 
-      // Save to Order History
       orderHistory.unshift(orderObj);
-      localStorage.setItem('ruchi_orders', JSON.stringify(orderHistory));
+      saveStorage("ruchi_orders", orderHistory);
       updateOrderBadge();
 
-      // Prepare WhatsApp message
-      const waText = `*HOTEL RUCHI - THATTUMMAL*\n` +
-        `Order ID: *${orderObj.orderId}*\n` +
-        `------------------------\n` +
-        msgLines.join('\n') + `\n` +
-        `------------------------\n` +
-        `*Total: ₹${total}*\n` +
-        `Name: ${name}\n` +
-        `Phone: ${phone}\n` +
-        (note ? `Note: ${note}\n` : ``);
+      const waText = `*HOTEL RUCHI - THATTUMMAL*\\n` +
+        `Order ID: *${orderObj.orderId}*\\n` +
+        `------------------------\\n` +
+        msgLines.join("\\n") + `\\n` +
+        `------------------------\\n` +
+        `*Total: ₹${total}*\\n` +
+        `Name: ${name}\\n` +
+        `Phone: ${phone}\\n` +
+        (note ? `Note: ${note}\\n` : "");
 
-      // Clear cart & close checkout
       cart = {};
       renderMenu();
       updateBottomBar();
       closeCheckoutModal();
 
-      // Show In-App Order Successful Confirmation
-      document.getElementById('successReceiptBox').innerHTML = `
+      document.getElementById("successReceiptBox").innerHTML = `
         <div class="flex justify-between"><span class="text-neutral-400">Order ID:</span><span class="font-black text-yellow-400">${orderObj.orderId}</span></div>
-        <div class="flex justify-between"><span class="text-neutral-400">Customer:</span><span class="font-bold text-white">${name}</span></div>
-        <div class="flex justify-between"><span class="text-neutral-400">Mobile:</span><span class="font-bold text-white">${phone}</span></div>
+        <div class="flex justify-between"><span class="text-neutral-400">Customer:</span><span class="font-bold text-white">${escapeHtml(name)}</span></div>
+        <div class="flex justify-between"><span class="text-neutral-400">Mobile:</span><span class="font-bold text-white">${escapeHtml(phone)}</span></div>
         <div class="border-t border-neutral-800 my-1.5 pt-1.5 space-y-1">
-          ${itemsArr.map(i => `<div class="flex justify-between text-neutral-300"><span>${i.name} x${i.qty}</span><span class="font-black text-white">₹${i.sub}</span></div>`).join('')}
+          ${itemsArr.map(item => `<div class="flex justify-between text-neutral-300"><span>${escapeHtml(item.name)} x${item.qty}</span><span class="font-black text-white">₹${item.sub}</span></div>`).join("")}
         </div>
         <div class="border-t border-neutral-800 pt-1.5 flex justify-between text-sm">
           <span class="font-bold text-neutral-300">Total Amount:</span>
           <span class="font-black text-white">₹${total}</span>
         </div>
       `;
-      document.getElementById('successModal').classList.remove('hidden');
+      document.getElementById("successModal").classList.remove("hidden");
 
-      // Trigger WhatsApp or Phone Call
-      if (method === 'whatsapp') {
+      if (method === "whatsapp") {
         const waUrl = `https://api.whatsapp.com/send?phone=${HOTEL_PHONE}&text=${encodeURIComponent(waText)}`;
-        window.open(waUrl, '_blank');
-      } else if (method === 'call') {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      } else if (method === "call") {
         window.location.href = `tel:+${HOTEL_PHONE}`;
       }
     }
 
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+
     function closeSuccessModal() {
-      document.getElementById('successModal').classList.add('hidden');
+      document.getElementById("successModal").classList.add("hidden");
     }
 
     function updateOrderBadge() {
-      const badge = document.getElementById('orderHistoryBadge');
+      const badge = document.getElementById("orderHistoryBadge");
       if (orderHistory.length > 0) {
         badge.innerText = orderHistory.length;
-        badge.classList.remove('hidden');
+        badge.classList.remove("hidden");
       } else {
-        badge.classList.add('hidden');
+        badge.classList.add("hidden");
       }
     }
 
     function rateItem(itemId, stars) {
       itemRatings[itemId] = stars;
-      localStorage.setItem('ruchi_ratings', JSON.stringify(itemRatings));
+      saveStorage("ruchi_ratings", itemRatings);
       renderMenu();
       renderOrdersHistory();
     }
 
     function openOrdersModal() {
       renderOrdersHistory();
-      document.getElementById('ordersModal').classList.remove('hidden');
+      document.getElementById("ordersModal").classList.remove("hidden");
     }
 
     function closeOrdersModal() {
-      document.getElementById('ordersModal').classList.add('hidden');
+      document.getElementById("ordersModal").classList.add("hidden");
     }
 
     function renderOrdersHistory() {
-      const container = document.getElementById('ordersHistoryList');
+      const container = document.getElementById("ordersHistoryList");
+
       if (orderHistory.length === 0) {
         container.innerHTML = `
           <div class="text-center py-8 text-neutral-500 text-xs">
@@ -528,36 +613,35 @@
         return;
       }
 
-      container.innerHTML = orderHistory.map(ord => `
+      container.innerHTML = orderHistory.map(order => `
         <div class="bg-black border border-neutral-800 rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between border-b border-neutral-800/80 pb-2">
             <div>
-              <span class="text-xs font-black text-yellow-400">${ord.orderId}</span>
-              <p class="text-[10px] text-neutral-400">${ord.date}</p>
+              <span class="text-xs font-black text-yellow-400">${escapeHtml(order.orderId)}</span>
+              <p class="text-[10px] text-neutral-400">${escapeHtml(order.date)}</p>
             </div>
-            <span class="text-sm font-black text-white">₹${ord.total}</span>
+            <span class="text-sm font-black text-white">₹${Number(order.total) || 0}</span>
           </div>
-
           <div class="space-y-2">
-            ${ord.items.map(it => {
-              const currentRating = itemRatings[it.id] || 0;
+            ${order.items.map(item => {
+              const currentRating = itemRatings[item.id] || 0;
               return `
                 <div class="flex items-center justify-between text-xs">
-                  <span class="text-neutral-200 font-semibold">${it.name} x${it.qty}</span>
-                  <div class="flex items-center gap-0.5">
-                    ${[1, 2, 3, 4, 5].map(s => `
-                      <button onclick="rateItem(${it.id}, ${s})" class="text-base leading-none ${s <= currentRating ? 'text-yellow-400' : 'text-neutral-700'}">★</button>
-                    `).join('')}
+                  <span class="text-neutral-200 font-semibold">${escapeHtml(item.name)} x${item.qty}</span>
+                  <div class="flex items-center gap-0.5" aria-label="Rate ${escapeHtml(item.name)}">
+                    ${[1, 2, 3, 4, 5].map(star => `
+                      <button onclick="rateItem(${item.id}, ${star})" class="text-base leading-none ${star <= currentRating ? "text-yellow-400" : "text-neutral-700"}" aria-label="${star} stars">★</button>
+                    `).join("")}
                   </div>
                 </div>
               `;
-            }).join('')}
+            }).join("")}
           </div>
         </div>
-      `).join('');
+      `).join("");
     }
 
-    // Initialize App
+    // Initialize the menu and saved order count
     renderMenu();
     updateOrderBadge();
   </script>
