@@ -1,10 +1,10 @@
 ```html
 <!DOCTYPE html>
-<html lang="ml" class="dark">
+<html lang="ml">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#ffffff" />
   <title>HOTEL RUCHI - Thattummal</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -16,8 +16,8 @@
       box-sizing: border-box;
     }
     html, body {
-      background-color: #000000 !important;
-      color: #ffffff;
+      background-color: #ffffff !important;
+      color: #111827;
       font-family: 'Poppins', 'Noto Sans Malayalam', sans-serif;
       margin: 0;
       padding: 0;
@@ -29,7 +29,7 @@
       background: transparent;
     }
     .app-shell {
-      background-color: #000000;
+      background-color: #ffffff;
       min-height: 100vh;
       width: 100%;
       max-width: 100%;
@@ -38,10 +38,10 @@
       padding-bottom: 100px;
     }
     .main-container {
-      background-color: #000000;
+      background-color: #ffffff;
       width: 100%;
       border-radius: 30px;
-      border: 1px solid #1a1a1a;
+      border: 1px solid #e5e7eb;
       overflow: hidden;
     }
     @keyframes popIn {
@@ -61,13 +61,13 @@
     }
   </style>
 </head>
-<body class="bg-black text-white antialiased selection:bg-yellow-400 selection:text-black">
+<body class="bg-white text-gray-900 antialiased selection:bg-yellow-400 selection:text-black">
 
-  <div class="app-shell px-1.5 sm:px-3">
-    <div class="main-container shadow-2xl">
+  <div class="app-shell px-1.5 sm:px-3 bg-white">
+    <div class="main-container shadow-sm bg-white">
       
       <!-- Top Header Banner (Compact Solid Pure Yellow) -->
-      <header class="bg-yellow-400 text-black px-3.5 pt-3 pb-2.5 rounded-b-[24px] shadow-lg relative">
+      <header class="bg-yellow-400 text-black px-3.5 pt-3 pb-2.5 rounded-b-[24px] shadow-md relative">
         <div class="flex items-center justify-between gap-2">
           <div>
             <span class="inline-block bg-black text-yellow-400 text-[9px] font-extrabold tracking-widest uppercase px-2 py-0.5 rounded-full mb-0.5">
@@ -99,27 +99,30 @@
           <span class="flex items-center gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-green-700 animate-pulse"></span> Open 7 AM to 11.30 PM
           </span>
-          <a href="tel:+918086628693" class="bg-black text-yellow-400 hover:bg-neutral-900 px-2.5 py-0.5 rounded-full font-extrabold shadow-sm">
-            📞 80866 28693
+          <a href="tel:+918086628693" class="bg-green-600 text-white hover:bg-green-700 px-2.5 py-0.5 rounded-full font-extrabold shadow-sm flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-white" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+            <span>80866 28693</span>
           </a>
         </div>
       </header>
 
       <!-- Party Order Banner -->
       <div class="px-2.5 pt-2.5">
-        <div class="relative rounded-2xl overflow-hidden border border-yellow-400/40 bg-neutral-950 p-2.5 shadow-lg">
+        <div class="relative rounded-2xl overflow-hidden border border-red-400/50 bg-red-600 p-2.5 shadow-lg">
           <div class="flex items-center gap-2.5">
-            <img src="party_order.png" onerror="this.src='https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=300&q=80'" alt="Party Orders" class="w-12 h-12 rounded-xl object-cover border border-yellow-400/40 shrink-0" />
+            <img src="party_order.png" onerror="this.src='https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=300&q=80'" alt="Party Orders" class="w-12 h-12 rounded-xl object-cover border border-white/40 shrink-0" />
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-1 mb-0.5">
-                <span class="inline-block bg-yellow-400/20 text-yellow-400 text-[9px] font-extrabold px-2 py-0.5 rounded-full">
+                <span class="inline-block bg-black/30 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full">
                   CATERING & EVENTS
                 </span>
-                <a href="tel:+918086628693" class="text-[10px] font-black text-yellow-400">
+                <a href="tel:+918086628693" class="text-[10px] font-black text-white">
                   MOB: 80866 28693
                 </a>
               </div>
-              <h2 class="text-xs font-black text-yellow-400 leading-snug">
+              <h2 class="text-xs font-black text-white leading-snug">
                 എല്ലാവിധ പാർട്ടി ഓർഡറുകളും സ്വീകരിക്കുന്നതാണ്.
               </h2>
             </div>
@@ -128,33 +131,28 @@
       </div>
 
       <!-- Category Filter Pills -->
-      <div class="px-3 pt-3 pb-1">
+      <div class="px-3 pt-3 pb-1 bg-white">
         <div class="flex gap-2 overflow-x-auto pb-1" id="categoryTabs">
-          <button onclick="filterCategory('All')" class="cat-btn active bg-yellow-400 text-black px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition">
-            All (16)
+          <button onclick="filterCategory('All')" class="cat-btn active bg-green-600 text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition shadow-sm">
+            All (25)
           </button>
-          <button onclick="filterCategory('Specials')" class="cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">
-            Specials
+          <button onclick="filterCategory('Biriyani & Rice')" class="cat-btn bg-gray-100 text-gray-800 border border-gray-200 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">
+            Biriyani & Rice
           </button>
-          <button onclick="filterCategory('Breads & Curries')" class="cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">
-            Breads & Curries
+          <button onclick="filterCategory('Alfaham & Shawai')" class="cat-btn bg-gray-100 text-gray-800 border border-gray-200 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">
+            Alfaham & Shawai
           </button>
-          <button onclick="filterCategory('Breakfast & Drinks')" class="cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">
-            Breakfast & Drinks
+          <button onclick="filterCategory('Chicken Specials')" class="cat-btn bg-gray-100 text-gray-800 border border-gray-200 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">
+            Chicken Specials
+          </button>
+          <button onclick="filterCategory('Appam & Breads')" class="cat-btn bg-gray-100 text-gray-800 border border-gray-200 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition">
+            Appam & Breads
           </button>
         </div>
       </div>
 
-      <!-- Menu Section Header -->
-      <div class="px-3.5 pt-2 pb-2 flex items-center justify-between">
-        <h3 class="text-sm font-extrabold text-neutral-200 tracking-wide">
-          Today's Menu <span class="text-xs font-normal text-neutral-500">(Select Items)</span>
-        </h3>
-        <span class="text-[11px] text-yellow-400 font-bold">Full Wide View</span>
-      </div>
-
       <!-- Compact Wide Menu Grid -->
-      <main id="menuGrid" class="px-2.5 pb-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+      <main id="menuGrid" class="bg-white px-2.5 pt-2 pb-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
         <!-- Menu items will be injected here via JS -->
       </main>
 
@@ -162,17 +160,17 @@
   </div>
 
   <!-- Custom Non-Blocking Toast Banner -->
-  <div id="toastBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] bg-neutral-900 border border-yellow-400 text-yellow-400 text-xs font-extrabold px-4 py-2.5 rounded-full shadow-2xl animate-pop">
+  <div id="toastBanner" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[60] bg-white border-2 border-green-600 text-gray-900 text-xs font-extrabold px-4 py-2.5 rounded-full shadow-xl animate-pop">
   </div>
 
   <!-- Floating Bottom Cart Bar -->
   <div id="bottomCartBar" class="hidden fixed bottom-3 left-0 right-0 z-40 px-2.5 sm:px-4 w-full max-w-full mx-auto animate-pop">
-    <div class="bg-neutral-950/95 backdrop-blur-md border border-yellow-400/50 rounded-3xl p-3 shadow-[0_10px_35px_rgba(0,0,0,0.95)] flex items-center justify-between gap-3">
+    <div class="bg-white/95 backdrop-blur-md border-2 border-green-600 rounded-3xl p-3 shadow-[0_10px_30px_rgba(0,0,0,0.15)] flex items-center justify-between gap-3">
       <div class="pl-2">
-        <p id="cartCountText" class="text-[11px] font-bold text-yellow-400">0 Items Selected</p>
-        <p id="cartTotalText" class="text-lg font-black text-white leading-tight">₹0</p>
+        <p id="cartCountText" class="text-sm font-black text-green-700">0 Items Selected</p>
+        <p class="text-[11px] font-semibold text-gray-600 leading-tight">ഓർഡർ ചെയ്യാൻ Next അമർത്തുക</p>
       </div>
-      <button onclick="openCheckoutModal()" class="bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-black font-black text-sm px-6 py-3 rounded-2xl flex items-center gap-1.5 shadow-lg transition">
+      <button onclick="openCheckoutModal()" class="bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-black font-black text-sm px-6 py-3 rounded-2xl flex items-center gap-1.5 shadow-md transition">
         <span>Next</span>
         <span class="text-base leading-none">&gt;</span>
       </button>
@@ -180,14 +178,14 @@
   </div>
 
   <!-- Checkout Modal -->
-  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5">
-    <div class="bg-neutral-950 border border-neutral-800 w-full max-w-[500px] rounded-[32px] p-5 max-h-[90vh] overflow-y-auto animate-pop shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5">
+    <div class="bg-white border border-gray-200 w-full max-w-[500px] rounded-[32px] p-5 max-h-[90vh] overflow-y-auto animate-pop shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-200">
         <div>
-          <h3 class="text-lg font-black text-white">Order Summary</h3>
-          <p class="text-xs text-neutral-400">HOTEL RUCHI - Thattummal • MOB: 80866 28693</p>
+          <h3 class="text-lg font-black text-gray-900">Order Summary</h3>
+          <p class="text-xs text-gray-500">HOTEL RUCHI - Thattummal • MOB: 80866 28693</p>
         </div>
-        <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 flex items-center justify-center font-bold">✕</button>
+        <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full bg-gray-100 border border-gray-200 text-gray-700 flex items-center justify-center font-bold">✕</button>
       </div>
 
       <!-- Selected Items List -->
@@ -195,25 +193,25 @@
         <!-- Items injected here -->
       </div>
 
-      <!-- Total Box -->
-      <div class="bg-black border border-neutral-800 rounded-2xl p-3.5 flex items-center justify-between mb-4">
-        <span class="text-xs font-bold text-neutral-400">Grand Total</span>
-        <span id="checkoutGrandTotal" class="text-xl font-black text-white">₹0</span>
+      <!-- Total Items Box -->
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 flex items-center justify-between mb-4">
+        <span class="text-xs font-bold text-gray-600">Total Selected Items</span>
+        <span id="checkoutTotalItems" class="text-base font-black text-green-700">0 Items</span>
       </div>
 
       <!-- Customer Details Form -->
       <div class="space-y-3">
         <div>
-          <label class="block text-[11px] font-bold text-neutral-400 mb-1">നിങ്ങളുടെ പേര് (Your Name) *</label>
-          <input type="text" id="custName" placeholder="ഉദാ: Shara" class="w-full bg-black border border-neutral-800 focus:border-yellow-400 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          <label class="block text-[11px] font-bold text-gray-600 mb-1">നിങ്ങളുടെ പേര് (Your Name) *</label>
+          <input type="text" id="custName" placeholder="ഉദാ: Shara" class="w-full bg-white border border-gray-300 focus:border-green-600 rounded-2xl px-3.5 py-2.5 text-sm text-gray-900 outline-none" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-neutral-400 mb-1">മൊബൈൽ നമ്പർ (Mobile Number) *</label>
-          <input type="tel" id="custPhone" placeholder="10 അക്ക നമ്പർ നൽകുക" class="w-full bg-black border border-neutral-800 focus:border-yellow-400 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          <label class="block text-[11px] font-bold text-gray-600 mb-1">മൊബൈൽ നമ്പർ (Mobile Number) *</label>
+          <input type="tel" id="custPhone" placeholder="10 അക്ക നമ്പർ നൽകുക" class="w-full bg-white border border-gray-300 focus:border-green-600 rounded-2xl px-3.5 py-2.5 text-sm text-gray-900 outline-none" />
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-neutral-400 mb-1">സ്ഥലം / കുറിപ്പ് (Location / Note)</label>
-          <input type="text" id="custNote" placeholder="ഉദാ: തട്ടുമ്മൽ, പാഴ്സൽ വേണം" class="w-full bg-black border border-neutral-800 focus:border-yellow-400 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none" />
+          <label class="block text-[11px] font-bold text-gray-600 mb-1">സ്ഥലം / കുറിപ്പ് (Location / Note)</label>
+          <input type="text" id="custNote" placeholder="ഉദാ: തട്ടുമ്മൽ, പാഴ്സൽ വേണം" class="w-full bg-white border border-gray-300 focus:border-green-600 rounded-2xl px-3.5 py-2.5 text-sm text-gray-900 outline-none" />
         </div>
       </div>
 
@@ -222,7 +220,7 @@
         <button onclick="placeOrder('whatsapp')" class="w-full bg-green-600 hover:bg-green-500 active:scale-[0.99] text-white font-black text-sm py-3.5 rounded-2xl flex items-center justify-center gap-2 shadow-lg transition">
           <span>WhatsApp വഴി ഓർഡർ അയക്കുക</span>
         </button>
-        <button onclick="placeOrder('call')" class="w-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 active:scale-[0.99] text-yellow-400 font-extrabold text-xs py-3 rounded-2xl flex items-center justify-center gap-2 transition">
+        <button onclick="placeOrder('call')" class="w-full bg-gray-100 hover:bg-gray-200 border border-gray-300 active:scale-[0.99] text-gray-900 font-extrabold text-xs py-3 rounded-2xl flex items-center justify-center gap-2 transition">
           <span>📞 നേരിട്ട് വിളിച്ചു ഓർഡർ ചെയ്യാം (80866 28693)</span>
         </button>
       </div>
@@ -230,35 +228,35 @@
   </div>
 
   <!-- In-App Order Successful Confirmation Modal -->
-  <div id="successModal" class="hidden fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="bg-neutral-950 border border-green-500/40 w-full max-w-[440px] rounded-[34px] p-6 text-center animate-pop shadow-2xl">
-      <div class="w-16 h-16 rounded-full bg-green-500/20 border-2 border-green-500 text-green-400 flex items-center justify-center mx-auto mb-3 text-3xl font-black">
+  <div id="successModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white border border-green-500/40 w-full max-w-[440px] rounded-[34px] p-6 text-center animate-pop shadow-2xl">
+      <div class="w-16 h-16 rounded-full bg-green-100 border-2 border-green-600 text-green-600 flex items-center justify-center mx-auto mb-3 text-3xl font-black">
         ✓
       </div>
-      <h3 class="text-xl font-black text-white">Order Successful!</h3>
-      <p class="text-xs text-green-400 font-bold mt-1">
+      <h3 class="text-xl font-black text-gray-900">Order Successful!</h3>
+      <p class="text-xs text-green-600 font-bold mt-1">
         നിങ്ങളുടെ ഓർഡർ വിജയകരമായി രേഖപ്പെടുത്തിയിരിക്കുന്നു
       </p>
 
-      <div id="successReceiptBox" class="mt-4 bg-black border border-neutral-800 rounded-2xl p-4 text-left text-xs space-y-1.5">
+      <div id="successReceiptBox" class="mt-4 bg-gray-50 border border-gray-200 rounded-2xl p-4 text-left text-xs space-y-1.5">
         <!-- Receipt details injected here -->
       </div>
 
-      <button onclick="closeSuccessModal()" class="mt-5 w-full bg-yellow-400 text-black font-black text-sm py-3 rounded-2xl active:scale-95 transition">
+      <button onclick="closeSuccessModal()" class="mt-5 w-full bg-yellow-400 text-black font-black text-sm py-3 rounded-2xl active:scale-95 transition shadow-md">
         Done (മെനുവിലേക്ക് മടങ്ങുക)
       </button>
     </div>
   </div>
 
   <!-- Order History & Rating Modal -->
-  <div id="ordersModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5">
-    <div class="bg-neutral-950 border border-neutral-800 w-full max-w-[500px] rounded-[32px] p-5 max-h-[88vh] overflow-y-auto animate-pop shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-neutral-800">
+  <div id="ordersModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-2.5">
+    <div class="bg-white border border-gray-200 w-full max-w-[500px] rounded-[32px] p-5 max-h-[88vh] overflow-y-auto animate-pop shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-200">
         <div>
-          <h3 class="text-lg font-black text-white">Your Orders & Ratings</h3>
-          <p class="text-xs text-neutral-400">നൽകുന്ന റേറ്റിംഗ് മെനുവിലും കാണാം</p>
+          <h3 class="text-lg font-black text-gray-900">Your Orders & Ratings</h3>
+          <p class="text-xs text-gray-500">നൽകുന്ന റേറ്റിംഗ് മെനുവിലും കാണാം</p>
         </div>
-        <button onclick="closeOrdersModal()" class="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 flex items-center justify-center font-bold">✕</button>
+        <button onclick="closeOrdersModal()" class="w-9 h-9 rounded-full bg-gray-100 border border-gray-200 text-gray-700 flex items-center justify-center font-bold">✕</button>
       </div>
 
       <div id="ordersHistoryList" class="mt-4 space-y-3">
@@ -271,24 +269,33 @@
     // Order Receiving WhatsApp & Phone Number
     const HOTEL_PHONE = "918086628693";
 
-    // 16 Menu Items
+    // Menu Items (22 Items)
     const menuItems = [
-      { id: 1, name: "ചിക്കൻ ബിരിയാണി", en: "Chicken Biriyani", price: 140, category: "Specials", img: "biriyani.jpg", fallback: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" },
-      { id: 2, name: "ഷവർമ പ്ലേറ്റ്", en: "Shawarma Plate", price: 130, category: "Specials", img: "shawarma_plate.jpg", fallback: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=80" },
-      { id: 3, name: "അൽഫാം (Quarter)", en: "Alfahm Chicken", price: 130, category: "Specials", img: "alfahm.jpg", fallback: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=80" },
-      { id: 4, name: "ഷവർമ റോൾ", en: "Shawarma Roll", price: 80, category: "Specials", img: "shawarma_roll.jpg", fallback: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=80" },
-      { id: 5, name: "കേരള പൊറോട്ട", en: "Kerala Porotta", price: 12, category: "Breads & Curries", img: "porotta.jpg", fallback: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=400&q=80" },
-      { id: 6, name: "ചിക്കൻ കറി", en: "Nadan Chicken Curry", price: 110, category: "Breads & Curries", img: "chicken_curry.jpg", fallback: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=400&q=80" },
-      { id: 7, name: "ബീഫ് റോസ്റ്റ്", en: "Kerala Beef Roast", price: 130, category: "Breads & Curries", img: "beef_roast.jpg", fallback: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80" },
-      { id: 8, name: "ചില്ലി ചിക്കൻ", en: "Chilli Chicken", price: 120, category: "Breads & Curries", img: "chilli_chicken.jpg", fallback: "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=400&q=80" },
-      { id: 9, name: "നാടൻ ഊണ്", en: "Kerala Meals", price: 70, category: "Specials", img: "meals.jpg", fallback: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=400&q=80" },
-      { id: 10, name: "നെയ്ച്ചോറ്", en: "Malabar Ghee Rice", price: 80, category: "Specials", img: "ghee_rice.jpg", fallback: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=400&q=80" },
-      { id: 11, name: "ചിക്കൻ ഫ്രൈഡ് റൈസ്", en: "Chicken Fried Rice", price: 120, category: "Specials", img: "fried_rice.jpg", fallback: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=400&q=80" },
-      { id: 12, name: "വെള്ളപ്പം", en: "Vellappam", price: 10, category: "Breakfast & Drinks", img: "appam.jpg", fallback: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=400&q=80" },
-      { id: 13, name: "പുട്ട് (1 കുറ്റി)", en: "Steamed Puttu", price: 30, category: "Breakfast & Drinks", img: "puttu.jpg", fallback: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=80" },
-      { id: 14, name: "മസാല ദോശ", en: "Masala Dosa", price: 60, category: "Breakfast & Drinks", img: "dosa.jpg", fallback: "https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=400&q=80" },
-      { id: 15, name: "സ്പെഷ്യൽ ചായ", en: "Special Tea", price: 12, category: "Breakfast & Drinks", img: "tea.jpg", fallback: "https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?auto=format&fit=crop&w=400&q=80" },
-      { id: 16, name: "ഫ്രഷ് ലൈം ജ്യൂസ്", en: "Fresh Lime Juice", price: 25, category: "Breakfast & Drinks", img: "juice.jpg", fallback: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80" }
+      { id: 1, name: "അപ്പം പൊള്ളിച്ചത്", en: "Appam Pollichathu", price: 120, category: "Appam & Breads", img: "appam_pollichathu.jpg", fallback: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=400&q=80" },
+      { id: 2, name: "അപ്പം മിക്സ്", en: "Appam Mix", price: 100, category: "Appam & Breads", img: "appam_mix.jpg", fallback: "https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=400&q=80" },
+      { id: 3, name: "ബിരിയാണി HALF", en: "Biriyani Half", price: 90, category: "Biriyani & Rice", img: "biriyani_half.jpg", fallback: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" },
+      { id: 4, name: "ബിരിയാണി FULL", en: "Biriyani Full", price: 140, category: "Biriyani & Rice", img: "biriyani_full.jpg", fallback: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" },
+      { id: 5, name: "ഫ്രൈഡ് റൈസ്", en: "Fried Rice", price: 120, category: "Biriyani & Rice", img: "fried_rice.jpg", fallback: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=400&q=80" },
+      { id: 6, name: "ഷവർമ", en: "Shawarma Roll", price: 80, category: "Appam & Breads", img: "shawarma.jpg", fallback: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=80" },
+      { id: 7, name: "ബിരിയാണി റൈസ്", en: "Biriyani Rice", price: 70, category: "Biriyani & Rice", img: "biriyani_rice.jpg", fallback: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=400&q=80" },
+      { id: 8, name: "SHAWAI Quarter", en: "Shawai Chicken Quarter", price: 120, category: "Alfaham & Shawai", img: "shawai_qtr.jpg", fallback: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=80" },
+      { id: 9, name: "ഷവായ് HALF", en: "Shawai Chicken Half", price: 230, category: "Alfaham & Shawai", img: "shawai_half.jpg", fallback: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=80" },
+      { id: 10, name: "ഷവായി FULL", en: "Shawai Chicken Full", price: 440, category: "Alfaham & Shawai", img: "shawai_full.jpg", fallback: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=80" },
+      { id: 11, name: "ALFAHAM Quarter", en: "Alfaham Chicken Quarter", price: 130, category: "Alfaham & Shawai", img: "alfaham_qtr.jpg", fallback: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=80" },
+      { id: 12, name: "ALFAHAM HALF", en: "Alfaham Chicken Half", price: 250, category: "Alfaham & Shawai", img: "alfaham_half.jpg", fallback: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=80" },
+      { id: 13, name: "ALFAHAM FULL", en: "Alfaham Chicken Full", price: 480, category: "Alfaham & Shawai", img: "alfaham_full.jpg", fallback: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=400&q=80" },
+      { id: 14, name: "ചിക്കൻ ചില്ലി (Q)", en: "Chicken Chilli Quarter", price: 120, category: "Chicken Specials", img: "chicken_chilli_q.jpg", fallback: "https://images.unsplash.com/photo-1610057099443-fde8c9d50f91?auto=format&fit=crop&w=400&q=80" },
+      { id: 15, name: "ചിക്കൻ ചില്ലി (H)", en: "Chicken Chilli Half", price: 220, category: "Chicken Specials", img: "chicken_chilli_h.jpg", fallback: "https://images.unsplash.com/photo-1610057099443-fde8c9d50f91?auto=format&fit=crop&w=400&q=80" },
+      { id: 16, name: "ചിക്കൻ ചില്ലി (F)", en: "Chicken Chilli Full", price: 420, category: "Chicken Specials", img: "chicken_chilli_f.jpg", fallback: "https://images.unsplash.com/photo-1610057099443-fde8c9d50f91?auto=format&fit=crop&w=400&q=80" },
+      { id: 17, name: "പെപ്പർ ചിക്കൻ (Q)", en: "Pepper Chicken Quarter", price: 130, category: "Chicken Specials", img: "pepper_chicken_q.jpg", fallback: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80" },
+      { id: 18, name: "പെപ്പർ ചിക്കൻ (H)", en: "Pepper Chicken Half", price: 240, category: "Chicken Specials", img: "pepper_chicken_h.jpg", fallback: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80" },
+      { id: 19, name: "പെപ്പർ ചിക്കൻ (F)", en: "Pepper Chicken Full", price: 460, category: "Chicken Specials", img: "pepper_chicken_f.jpg", fallback: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=400&q=80" },
+      { id: 20, name: "ഷവർമ പ്ലേറ്റ്", en: "Shawarma Plate", price: 120, category: "Appam & Breads", img: "shawarma_plate.jpg", fallback: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=80" },
+      { id: 21, name: "പൊറോട്ട", en: "Kerala Porotta", price: 15, category: "Appam & Breads", img: "porotta.jpg", fallback: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=400&q=80" },
+      { id: 22, name: "കുബ്ബൂസ്", en: "Kuboos", price: 12, category: "Appam & Breads", img: "kuboos.jpg", fallback: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80" },
+      { id: 23, name: "ചിക്കൻ കറി", en: "Chicken Curry", price: 110, category: "Chicken Specials", img: "chicken_curry.jpg", fallback: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=400&q=80" },
+      { id: 24, name: "Mayonnaise", en: "മയോണൈസ്", price: 20, category: "Appam & Breads", img: "mayonnaise.jpg", fallback: "https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=400&q=80" },
+      { id: 25, name: "ചപ്പാത്തി", en: "Chapathi", price: 12, category: "Appam & Breads", img: "chapathi.jpg", fallback: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=400&q=80" }
     ];
 
     let cart = {};
@@ -349,10 +356,10 @@
         const rating = itemRatings[item.id];
 
         return `
-          <div class="bg-[#0d0d0d] border border-neutral-800/90 rounded-[24px] p-2.5 flex flex-col justify-between shadow-md hover:border-neutral-700 transition">
+          <div class="bg-white border border-gray-200 rounded-[24px] p-2.5 flex flex-col justify-between shadow-sm hover:border-gray-300 transition">
             <div>
               <!-- Compact Wide Image -->
-              <div class="relative h-24 w-full rounded-[18px] overflow-hidden bg-neutral-900 mb-2">
+              <div class="relative h-24 w-full rounded-[18px] overflow-hidden bg-gray-100 mb-2">
                 <img src="${item.img}" onerror="this.onerror=null; this.src='${item.fallback}'" alt="${item.name}" class="w-full h-full object-cover" />
                 ${rating ? `
                   <span class="absolute top-1.5 right-1.5 bg-green-600/95 backdrop-blur-sm text-white text-[10px] font-black px-2 py-0.5 rounded-full border border-green-400/50 shadow-sm">
@@ -362,23 +369,21 @@
               </div>
 
               <!-- Title -->
-              <h4 class="text-[13px] font-extrabold text-white leading-tight line-clamp-1">${item.name}</h4>
-              <p class="text-[10px] text-neutral-400 truncate mt-0.5">${item.en}</p>
+              <h4 class="text-[11px] font-bold text-gray-900 leading-snug break-words">${item.name}</h4>
+              <p class="text-[10px] text-gray-500 leading-tight break-words mt-0.5">${item.en}</p>
             </div>
 
-            <!-- Bold White Price & Compact Add Control -->
-            <div class="mt-2.5 pt-2 border-t border-neutral-800/80 flex items-center justify-between gap-1">
-              <span class="text-base font-black text-white tracking-tight">₹${item.price}</span>
-
+            <!-- Compact Add Control (No Price) -->
+            <div class="mt-2.5 pt-2 border-t border-gray-100 flex items-center justify-end gap-1">
               ${qty === 0 ? `
-                <button onclick="updateQty(${item.id}, 1)" class="bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-black font-black text-[11px] px-3 py-1.5 rounded-xl transition">
+                <button onclick="updateQty(${item.id}, 1)" class="w-full bg-green-600 hover:bg-green-500 active:scale-95 text-white font-black text-[11px] py-1.5 rounded-xl transition shadow-sm">
                   ADD +
                 </button>
               ` : `
-                <div class="flex items-center bg-neutral-900 border border-yellow-400/60 rounded-xl overflow-hidden">
-                  <button onclick="updateQty(${item.id}, -1)" class="px-2 py-1 text-yellow-400 font-black text-xs active:bg-neutral-800">-</button>
-                  <span class="px-1.5 text-xs font-black text-white">${qty}</span>
-                  <button onclick="updateQty(${item.id}, 1)" class="px-2 py-1 text-yellow-400 font-black text-xs active:bg-neutral-800">+</button>
+                <div class="w-full flex items-center justify-between bg-green-50 border border-green-600 rounded-xl overflow-hidden px-1">
+                  <button onclick="updateQty(${item.id}, -1)" class="px-2.5 py-1 text-green-700 font-black text-xs active:bg-green-100">-</button>
+                  <span class="px-2 text-xs font-black text-gray-900">${qty}</span>
+                  <button onclick="updateQty(${item.id}, 1)" class="px-2.5 py-1 text-green-700 font-black text-xs active:bg-green-100">+</button>
                 </div>
               `}
             </div>
@@ -391,9 +396,9 @@
       currentCategory = cat;
       document.querySelectorAll('.cat-btn').forEach(btn => {
         if (btn.innerText.startsWith(cat)) {
-          btn.className = "cat-btn active bg-yellow-400 text-black px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition";
+          btn.className = "cat-btn active bg-green-600 text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap transition shadow-sm";
         } else {
-          btn.className = "cat-btn bg-neutral-900 text-neutral-300 border border-neutral-800 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition";
+          btn.className = "cat-btn bg-gray-100 text-gray-800 border border-gray-200 px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition";
         }
       });
       renderMenu();
@@ -413,20 +418,17 @@
     function updateBottomBar() {
       const bar = document.getElementById('bottomCartBar');
       let totalItems = 0;
-      let totalPrice = 0;
 
       for (const [id, qty] of Object.entries(cart)) {
         const item = menuItems.find(m => m.id == id);
         if (item) {
           totalItems += qty;
-          totalPrice += item.price * qty;
         }
       }
 
       if (totalItems > 0) {
         bar.classList.remove('hidden');
         document.getElementById('cartCountText').innerText = `${totalItems} Item${totalItems > 1 ? 's' : ''} Selected`;
-        document.getElementById('cartTotalText').innerText = `₹${totalPrice}`;
       } else {
         bar.classList.add('hidden');
       }
@@ -434,28 +436,27 @@
 
     function openCheckoutModal() {
       const list = document.getElementById('checkoutItemsList');
-      let total = 0;
+      let totalItems = 0;
       let html = '';
 
       for (const [id, qty] of Object.entries(cart)) {
         const item = menuItems.find(m => m.id == id);
         if (item) {
-          const sub = item.price * qty;
-          total += sub;
+          totalItems += qty;
           html += `
-            <div class="flex items-center justify-between bg-black border border-neutral-800/80 rounded-2xl px-3 py-2">
+            <div class="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-2xl px-3 py-2">
               <div>
-                <p class="text-xs font-extrabold text-white">${item.name} <span class="text-yellow-400">x${qty}</span></p>
-                <p class="text-[10px] text-neutral-400">₹${item.price} each</p>
+                <p class="text-xs font-extrabold text-gray-900">${item.name}</p>
+                <p class="text-[10px] text-gray-500">${item.en}</p>
               </div>
-              <span class="text-sm font-black text-white">₹${sub}</span>
+              <span class="text-xs font-black text-green-700 bg-green-100 px-2.5 py-1 rounded-lg">x${qty}</span>
             </div>
           `;
         }
       }
 
       list.innerHTML = html;
-      document.getElementById('checkoutGrandTotal').innerText = `₹${total}`;
+      document.getElementById('checkoutTotalItems').innerText = `${totalItems} Item${totalItems > 1 ? 's' : ''}`;
       document.getElementById('checkoutModal').classList.remove('hidden');
       syncBodyScrollLock();
     }
@@ -476,16 +477,15 @@
       }
 
       let itemsArr = [];
-      let total = 0;
+      let totalQty = 0;
       let msgLines = [];
 
       for (const [id, qty] of Object.entries(cart)) {
         const item = menuItems.find(m => m.id == id);
         if (item) {
-          const sub = item.price * qty;
-          total += sub;
-          itemsArr.push({ id: item.id, name: item.name, qty, price: item.price, sub });
-          msgLines.push(`• ${item.name} x ${qty} = ₹${sub}`);
+          totalQty += qty;
+          itemsArr.push({ id: item.id, name: item.name, qty });
+          msgLines.push(`• ${item.name} x ${qty}`);
         }
       }
 
@@ -496,7 +496,7 @@
         phone,
         note,
         items: itemsArr,
-        total
+        totalQty
       };
 
       // Save to Order History
@@ -506,13 +506,12 @@
       } catch (e) {}
       updateOrderBadge();
 
-      // Prepare WhatsApp message
+      // Prepare WhatsApp message (No Prices)
       const waText = `*HOTEL RUCHI - THATTUMMAL*\n` +
         `Order ID: *${orderObj.orderId}*\n` +
         `------------------------\n` +
         msgLines.join('\n') + `\n` +
         `------------------------\n` +
-        `*Total: ₹${total}*\n` +
         `Name: ${name}\n` +
         `Phone: ${phone}\n` +
         (note ? `Note: ${note}\n` : ``);
@@ -523,17 +522,13 @@
       updateBottomBar();
       document.getElementById('checkoutModal').classList.add('hidden');
 
-      // Show In-App Order Successful Confirmation
+      // Show In-App Order Successful Confirmation (No Prices)
       document.getElementById('successReceiptBox').innerHTML = `
-        <div class="flex justify-between"><span class="text-neutral-400">Order ID:</span><span class="font-black text-yellow-400">${orderObj.orderId}</span></div>
-        <div class="flex justify-between"><span class="text-neutral-400">Customer:</span><span class="font-bold text-white">${name}</span></div>
-        <div class="flex justify-between"><span class="text-neutral-400">Mobile:</span><span class="font-bold text-white">${phone}</span></div>
-        <div class="border-t border-neutral-800 my-1.5 pt-1.5 space-y-1">
-          ${itemsArr.map(i => `<div class="flex justify-between text-neutral-300"><span>${i.name} x${i.qty}</span><span class="font-black text-white">₹${i.sub}</span></div>`).join('')}
-        </div>
-        <div class="border-t border-neutral-800 pt-1.5 flex justify-between text-sm">
-          <span class="font-bold text-neutral-300">Total Amount:</span>
-          <span class="font-black text-white">₹${total}</span>
+        <div class="flex justify-between"><span class="text-gray-500">Order ID:</span><span class="font-black text-green-700">${orderObj.orderId}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Customer:</span><span class="font-bold text-gray-900">${name}</span></div>
+        <div class="flex justify-between"><span class="text-gray-500">Mobile:</span><span class="font-bold text-gray-900">${phone}</span></div>
+        <div class="border-t border-gray-200 my-1.5 pt-1.5 space-y-1">
+          ${itemsArr.map(i => `<div class="flex justify-between text-gray-700"><span>${i.name}</span><span class="font-black text-green-700">x${i.qty}</span></div>`).join('')}
         </div>
       `;
       document.getElementById('successModal').classList.remove('hidden');
@@ -588,7 +583,7 @@
       const container = document.getElementById('ordersHistoryList');
       if (orderHistory.length === 0) {
         container.innerHTML = `
-          <div class="text-center py-8 text-neutral-500 text-xs">
+          <div class="text-center py-8 text-gray-400 text-xs">
             ഇതുവരെ ഓർഡറുകൾ ഒന്നും നൽകിയിട്ടില്ല.
           </div>
         `;
@@ -596,13 +591,13 @@
       }
 
       container.innerHTML = orderHistory.map(ord => `
-        <div class="bg-black border border-neutral-800 rounded-2xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between border-b border-neutral-800/80 pb-2">
+        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between border-b border-gray-200 pb-2">
             <div>
-              <span class="text-xs font-black text-yellow-400">${ord.orderId}</span>
-              <p class="text-[10px] text-neutral-400">${ord.date}</p>
+              <span class="text-xs font-black text-green-700">${ord.orderId}</span>
+              <p class="text-[10px] text-gray-500">${ord.date}</p>
             </div>
-            <span class="text-sm font-black text-white">₹${ord.total}</span>
+            <span class="text-xs font-bold text-gray-500">${ord.items.length} Item(s)</span>
           </div>
 
           <div class="space-y-2">
@@ -610,10 +605,10 @@
               const currentRating = itemRatings[it.id] || 0;
               return `
                 <div class="flex items-center justify-between text-xs">
-                  <span class="text-neutral-200 font-semibold">${it.name} x${it.qty}</span>
+                  <span class="text-gray-800 font-semibold">${it.name} x${it.qty}</span>
                   <div class="flex items-center gap-0.5">
                     ${[1, 2, 3, 4, 5].map(s => `
-                      <button onclick="rateItem(${it.id}, ${s})" class="text-base leading-none ${s <= currentRating ? 'text-green-500' : 'text-neutral-700'}">★</button>
+                      <button onclick="rateItem(${it.id}, ${s})" class="text-base leading-none ${s <= currentRating ? 'text-green-600' : 'text-gray-300'}">★</button>
                     `).join('')}
                   </div>
                 </div>
